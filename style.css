@@ -1,0 +1,875 @@
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+  }
+  
+  body {
+    background-color: orange;
+    transition: background-color 0.3s, color 0.3s;
+  }
+  
+
+ /* === CABEÇALHO === */
+header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  background-color: #3e0e22;
+  padding: 15px 50px;
+}
+
+/* === MENU DE NAVEGAÇÃO === */
+nav ul {
+  display: flex;
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  gap: 40px;
+}
+
+nav li a {
+  color: orange;
+  font-weight: 600;
+  text-decoration: none;
+  font-size: 1.1rem;
+  transition: color 0.3s ease;
+}
+
+nav li a:hover {
+  color: #ffb84d;
+}
+
+/* === BOTÕES DA DIREITA === */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* Botão PT */
+#PT {
+  background-color: orange;
+  color: #3e0e22;
+  border: none;
+  border-radius: 20px;
+  padding: 5px 15px;
+  font-weight: 600;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+#PT img {
+  width: 18px;
+  height: 18px;
+}
+
+/* Botão modo escuro */
+.toggle-button {
+  width: 60px;
+  height: 30px;
+  border-radius: 30px;
+  background-color: orange; /* fundo no modo claro */
+  position: relative;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-circle {
+  width: 20px;   /* bolinha menor */
+  height: 20px;
+  background-color: #3e0e22; /* bolinha vinho escuro no modo claro */
+  border-radius: 50%;
+  position: absolute;
+  top: 5px;  /* centralização vertical */
+  left: 5px; /* posição inicial */
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* Botão currículo */
+.curriculo {
+  background-color: orange;
+  color: #3e0e22;
+  border: none;
+  border-radius: 30px;
+  padding: 8px 20px;
+  font-weight: 600;
+  text-decoration: none;
+  transition: all 0.3s ease;
+}
+
+.curriculo:hover {
+  transform: scale(1.05);
+}
+
+/* === MODO ESCURO === */
+body.dark-mode {
+  background-color: #3e0e22;
+  color: orange;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode header {
+  background-color: orange;
+  color: #3e0e22;
+}
+
+body.dark-mode nav a {
+  color: #3e0e22;
+}
+
+body.dark-mode .toggle-button {
+  background-color: #3e0e22; /* fundo vinho escuro no modo escuro */
+}
+
+body.dark-mode .toggle-circle {
+  background-color: orange; /* bolinha laranja no modo escuro */
+  transform: translateX(30px); /* move para a direita */
+}
+
+body.dark-mode #PT {
+  background-color: #3e0e22;
+  color: orange;
+}
+  
+  
+  .font{
+    position: relative;
+    left: 20px;
+    top: -2px;
+    font-weight: 500;
+    text-transform: uppercase;
+  }
+  
+
+.lang-bar {
+    position: absolute;
+    background-color: orange;
+    overflow: hidden;
+    opacity: 0;
+    max-height: 0;
+    pointer-events: none;
+    transition: all 0.3s ease;
+    z-index: 10;
+    border-radius: 6px;
+    box-shadow: 0 4px 8px rgba(0,0,0,0.15);
+  }
+  
+  
+  .lang-bar.show {
+    opacity: 1;
+    max-height: 200px;
+    pointer-events: auto;
+    padding: 10px;
+  }
+  
+  
+  .lang-bar ul {
+    background-color: #3e0e22;
+    list-style: none;
+    margin: 0;
+    padding: 10px;
+    border-radius: 4px;
+    position: relative;
+  }
+  
+  
+  .lang-bar li {
+    color: orange;
+    padding: 5px 10px;
+    text-align: center;
+    cursor: pointer;
+  }
+  
+  .lang-bar li:hover {
+    text-decoration: underline;
+  }
+  
+  
+  .lang-bar::before {
+    content: "";
+    position: absolute;
+    top: -8px;
+    left: 35px; 
+    width: 0;
+    height: 0;
+    border-left: 8px solid transparent;
+    border-right: 8px solid transparent;
+    border-bottom: 10px solid orange;
+  
+
+    opacity: 0;
+    transform: translateY(-8px);
+    transition: all 0.3s ease;
+  }
+  
+
+  .lang-bar.show::before {
+    opacity: 1;
+    transform: translateY(0);
+  }
+
+  .paragrafo-angular-abrindo-comentario{
+    color: #3e0e22;
+    font-size: 100px;
+    text-align: center;
+    position: relative;
+    top: 230px;
+    right: 220px;
+  }
+
+  .exclamacao-comentario-DSO{
+    color: #3e0e22;
+    font-size: 100px;
+    text-align: center;
+    position: relative;
+    top: 108px;
+    right: 185px;
+
+  }
+
+  .comentario-DSO{
+    color: #3e0e22;
+    font-size: 100px;
+    text-align: center;
+    position: relative;
+    top: -7px;
+    
+  }
+
+  .paragrafo-angular-fechando-comentario{
+    color: #3e0e22;
+    font-size: 100px;
+    text-align: right;
+    position: relative;
+    top: -115px;
+    right: 403px;
+    
+  }
+
+  .nome{
+    font-size: 40px;
+    color: #3e0e22;
+    text-align: center;
+    position: relative;
+    top: 80px;
+    left: -70px;
+  }
+  
+  .DSO{
+    text-align: center;
+    position: relative;
+    top: 105px;
+  }
+
+  .desenvolvedor{
+    color: #3e0e22;
+    text-align: center;
+    position: relative;
+    top: 150px;
+    font-size: 30px;
+  }
+
+  .seta{
+    color: #3e0e22;
+    text-align: center;
+    position: relative;
+    top: 200px;
+  }
+
+  .section-about-me{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+  }
+
+  .about-me-div{
+    border-radius: 15px;
+    width: 1150px;
+    height: 800px;
+    padding: 15px 30px;
+    justify-content: center;
+    background-color: #3e0e22;
+    position: relative;
+    left: 60px;
+    top: 800px;
+  }
+
+  .paragrafo-angular-abrindo{
+    color: orange;
+    font-size: 50px;
+    position: relative;    
+  }
+
+  .exclamacao{
+    color: orange;
+    font-size: 50px;
+    position: relative;
+    left: 33px;
+    right: -33px;
+    top: -55px;  
+  }
+
+  .about-me{
+    color: orange;
+    font-size: 50px;
+    position: relative;
+    left: 48px;
+    right: -50px;
+    top: -115px;  
+  }
+
+  .paragrafo-angular-fechando{
+    color: orange;
+    font-size: 50px;
+    text-align: center;
+    position: relative;
+    left: -173px;
+    right: 173px;
+    top: -170px;
+  }
+
+  .img{
+   width: 10%;
+   height: 10%;
+   position: relative;
+   top: 110px;
+   left: 90px;
+  }
+
+  .biographyfrase1{
+    color: orange;
+    line-height: 3rem;
+    font-size: 3rem;
+    position: relative;
+    top: -470px;
+    right: 120px;
+    text-align: right;
+  }
+ 
+  .biographyfrase2{
+    color: orange;
+    line-height: 3rem;
+    font-size: 3rem;
+    position: relative;
+    top: -470px;
+    right: 120px;
+    text-align: right;
+  }
+
+  .biographyfrase3{
+    color: orange;
+    line-height: 3rem;
+    font-size: 3rem;
+    position: relative;
+    top: -470px;
+    right: 115px;
+    text-align: right;
+  }
+  
+  .biographyfrase4{
+    color: orange;
+    line-height: 3rem;
+    font-size: 3rem;
+    position: relative;
+    top: -470px;
+    right: 120px;
+    text-align: right;
+  }
+
+  .biographyfrase5{
+    color: orange;
+    line-height: 3rem;
+    font-size: 3rem;
+    position: relative;
+    top: -470px;
+    right: 120px;
+    text-align: right;
+  }
+
+  .biographyfrase6{
+    color: orange;
+    line-height: 3rem;
+    font-size: 3rem;
+    position: relative;
+    top: -470px;
+    right: 120px;
+    text-align: right;
+  }
+
+  .biographyfrase7{
+    color: orange;
+    line-height: 3rem;
+    font-size: 3rem;
+    position: relative;
+    top: -470px;
+    right: 120px;
+    text-align: right;
+  }
+
+  .biographyfrase8{
+    color: orange;
+    line-height: 3rem;
+    font-size: 3rem;
+    position: relative;
+    top: -470px;
+    right: 750px;
+    text-align: right;
+  }
+
+  #curriculo-section{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    position: relative;
+    top: 200px;
+  }
+
+  .div-comentario-currículo{
+    position: relative;
+    top: -410px;
+  }
+
+  .paragrafo-angular-abrindo-curriculo{
+    color: #3e0e22;
+    font-size: 70px;
+    text-align: center;
+    position: relative;
+    top: 163px;
+    right: 223px;
+  }
+
+  .exclamacao-curriculo{
+    color: #3e0e22;
+    font-size: 70px;
+    text-align: center;
+    position: relative;
+    top: 80px;
+    right: 195px;
+
+  }
+
+  .curriculo-comentario{
+    color: #3e0e22;
+    font-size: 70px;
+    text-align: center;    
+  }
+
+  .paragrafo-angular-fechando-curriculo{
+    color: #3e0e22;
+    font-size: 70px;
+    text-align: right;
+    position: relative;
+    top: -74px;
+    right: 405px;
+  }
+
+  .download-div{
+    text-align: center;
+    position: relative;
+    top: 201px;
+  }
+
+  .download-div a{
+    font-size: 50px;
+    color: #3e0e22;
+    position: relative;
+    top: -600px;
+  } 
+
+  .hardskills-section{
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: sans-serif;
+    position: relative;
+    top: -50px; 
+  }
+
+  .hardskills-section main{
+    position: relative;
+    top: 800px;
+  }
+
+  .container-hards-skills-comentario{
+    position: relative;
+    top: -85px;
+  }
+
+  .paragrafo-angular-abrindo-hard-skills{
+    color: #3e0e22;
+    font-size: 70px;
+    text-align: center;
+    position: relative;
+    top: 167px;
+    right: 245px;
+  }
+
+  .exclamacao-hard-skills{
+    color: #3e0e22;
+    font-size: 70px;
+    text-align: center;
+    position: relative;
+    top: 80px;
+    right: 220px;
+  }
+
+  .comentario-hard-skills{
+    color: #3e0e22;
+    font-size: 70px;
+    text-align: center; 
+  }
+  
+  .paragrafo-angular-fechando-hard-skills{
+    color: #3e0e22;
+    font-size: 70px;
+    text-align: right;
+    position: relative;
+    top: -73px;
+    right: 380px;
+  }
+
+  .container-hard-skills{
+    display: grid;
+    grid-template-columns:2fr 2fr 2fr 2fr; 
+    gap: 16px;
+    position: absolute;
+    right: 0;
+  }
+  
+  .quadrado{
+    width: 200px;
+    height: 200px;
+    background-color: #3e0e22;
+    border: 1px solid #3e0e12;
+    margin-right: 50px;
+    position: relative;
+    right: 83px;
+  }
+
+  .logo-office{
+    position: relative;
+    top: 30px;
+    left: 20px;
+  }
+
+  .word{
+    width: 50px;
+    height: 50px;
+  }
+  
+  .excel{
+    width: 50px;
+    height: 50px;
+  }
+
+  .PowerPoint{
+    width: 50px;
+    height: 50px;
+  }
+
+  .visualstudiocode{
+    width: 50px;
+    height: 50px;
+    position: relative;
+    top: 30px;
+    left: 70px;
+  }
+
+  .programação{
+    position: relative;
+    top: 30px;
+    left: 50px;
+  }
+
+  .visualstudio{
+    width: 50px;
+    height: 50px;
+  }
+
+  .portugol{
+    width: 50px;
+    height: 50px;
+  }
+
+  .mysql{
+    width: 100px;
+    height: 100px;
+    position: relative;
+    top: 10px;
+    left: 48px;
+  }
+
+  .pacoteoffice-titulo{
+    color: orange;
+    text-align: center;
+    font-size: 25px;
+    position: relative;
+    right: 20px;
+    top: 30px;
+  }
+  
+  .visualstudiocode-titulo{
+    color: orange;
+    text-align: center;
+    font-size: 25px;
+    position: relative;
+    top: 60px;
+  }
+
+  .programação-titulo{
+    color: orange;
+    text-align: center;
+    font-size: 25px;
+    position: relative;
+    right: 50px;
+    top: 25px;
+  }
+
+  .mysql-titulo{
+    color: orange;
+    text-align: center;
+    font-size: 25px;
+    position: relative;
+    top: 15px;
+  }
+
+  /* === SEÇÃO DE PROJETOS === */
+.projetos-section,
+.projeto-detalhe {
+  text-align: center;
+  padding: 100px 0;
+  transition: background-color 0.3s, color 0.3s;
+}
+
+/* Título com símbolos tipo HTML */
+/* === TÍTULOS DOS PROJETOS (AJUSTADOS) === */
+.titulo-comentado {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 5px; /* espaço menor entre os símbolos */
+  font-size: 55px; /* fonte um pouco menor */
+  font-weight: bold;
+  color: #3e0e22;
+  margin-bottom: 40px;
+  font-family: monospace;
+}
+
+.titulo-comentado .tag,
+.titulo-comentado .exclamacao,
+.titulo-comentado .comentario {
+  display: inline-block; /* garante que o '!' apareça */
+  color: inherit;
+}
+
+
+/* Links de categorias */
+.options-container {
+  display: flex;
+  justify-content: center;
+  gap: 60px;
+}
+
+.options-container a {
+  color: #3e0e22;
+  font-size: 40px;
+  text-decoration: none;
+  font-weight: 600;
+  transition: transform 0.3s ease, color 0.3s ease;
+}
+
+.options-container a:hover {
+  transform: scale(1.1);
+  color: #ffb84d;
+}
+
+/* Texto explicativo dos projetos */
+.texto-projeto {
+  max-width: 800px;
+  margin: 0 auto;
+  font-size: 24px;
+  text-align: justify;
+  color: #3e0e22;
+  line-height: 1.6;
+}
+
+/* === MODO ESCURO === */
+body.dark-mode .titulo-comentado,
+body.dark-mode .options-container a,
+body.dark-mode .texto-projeto {
+  color: orange;
+}
+
+
+  /* === BOTÃO MODO CLARO/ESCURO === */
+.toggle-button {
+  width: 60px;
+  height: 30px;
+  border-radius: 30px;
+  background-color: #3e0e22;
+  position: relative;
+  cursor: pointer;
+  border: none;
+  outline: none;
+  transition: background-color 0.3s ease;
+}
+
+.toggle-circle {
+  width: 26px;
+  height: 26px;
+  background-color: orange;
+  border-radius: 50%;
+  position: absolute;
+  top: 2px;
+  left: 2px;
+  transition: transform 0.3s ease, background-color 0.3s ease;
+}
+
+/* Quando o modo escuro estiver ativo */
+body.dark-mode {
+  background-color: #3e0e22;
+  color: orange;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+body.dark-mode header {
+  background-color: orange;
+  color: #3e0e22;
+}
+
+body.dark-mode nav a {
+  color: #3e0e22;
+}
+
+body.dark-mode .curriculo,
+body.dark-mode #PT {
+  background-color: #3e0e22;
+  color: orange;
+}
+
+body.dark-mode .toggle-button {
+  background-color: orange;
+}
+
+body.dark-mode .toggle-circle {
+  background-color: #3e0e22;
+  transform: translateX(30px);
+}
+
+/* Ajuste da posição do botão na barra superior */
+.icons {
+  display: flex;
+  align-items: center;
+  gap: 15px;
+}
+
+/* === Cores do texto no modo escuro === */
+body.dark-mode .paragrafo-angular-abrindo-comentario,
+body.dark-mode .exclamacao-comentario-DSO,
+body.dark-mode .comentario-DSO,
+body.dark-mode .paragrafo-angular-fechando-comentario,
+body.dark-mode .nome,
+body.dark-mode .desenvolvedor,
+body.dark-mode .seta,
+body.dark-mode .biographyfrase1,
+body.dark-mode .biographyfrase2,
+body.dark-mode .biographyfrase3,
+body.dark-mode .biographyfrase4,
+body.dark-mode .biographyfrase5,
+body.dark-mode .biographyfrase6,
+body.dark-mode .biographyfrase7,
+body.dark-mode .biographyfrase8,
+body.dark-mode .paragrafo-angular-abrindo-curriculo,
+body.dark-mode .exclamacao-curriculo,
+body.dark-mode .curriculo-comentario,
+body.dark-mode .paragrafo-angular-fechando-curriculo,
+body.dark-mode .download-div a {
+  color: orange;
+}
+
+body.dark-mode .about-me-div,
+body.dark-mode .quadrado {
+  background-color: orange;
+}
+
+body.dark-mode .pacoteoffice-titulo,
+body.dark-mode .visualstudiocode-titulo,
+body.dark-mode .programação-titulo,
+body.dark-mode .mysql-titulo,
+body.dark-mode .about-me,
+body.dark-mode .exclamacao,
+body.dark-mode .paragrafo-angular-abrindo,
+body.dark-mode .paragrafo-angular-fechando {
+  color: #3e0e22;
+}
+
+/* === FOOTER PADRÃO (modo claro) === */
+footer {
+  padding: 15px 50px;
+  background-color: #3e0e22; /* fundo vinho escuro */
+  position: relative;
+  top: 200px;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}
+
+.container-footer-comentario {
+  text-align: center;
+}
+
+/* Cores padrão: laranja sobre fundo vinho */
+.paragrafo-angular-abrindo-footer,
+.exclamacaofooter,
+.comentariofooter,
+.paragrafo-angular-fechando-footer {
+  color: orange;
+  font-size: 20px;
+  position: relative;
+}
+
+/* Mantém o posicionamento original */
+.paragrafo-angular-abrindo-footer {
+  text-align: right;
+  right: 706px;
+  top: 48px;
+}
+
+.exclamacaofooter {
+  right: 120px;
+  top: 25px;
+}
+
+.comentariofooter {
+  right: 1px;
+}
+
+.paragrafo-angular-fechando-footer {
+  text-align: right;
+  right: 455px;
+  top: -20px;
+}
+
+/* === MODO ESCURO === */
+body.dark-mode footer {
+  background-color: orange; /* fundo laranja */
+}
+
+body.dark-mode 
+.paragrafo-angular-abrindo-footer,
+body.dark-mode 
+.exclamacaofooter,
+body.dark-mode 
+.comentariofooter,
+body.dark-mode 
+.paragrafo-angular-fechando-footer {
+  color: #3e0e22; /* texto vinho escuro */
+}
+
+
